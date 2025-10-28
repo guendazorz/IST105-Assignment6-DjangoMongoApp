@@ -1,0 +1,14 @@
+<!doctype html><html><body>
+<h1>Saved Entries</h1>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+{% if docs %}
+  <ol>
+    {% for d in docs %}
+      <li><pre>{{ d|safe }}</pre></li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p>No documents yet.</p>
+{% endif %}
+<p><a href="{% url 'home' %}">Back</a></p>
+</body></html>

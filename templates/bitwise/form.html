@@ -1,0 +1,10 @@
+<!doctype html><html><body>
+<h1>Enter five numbers</h1>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="post" action="{% url 'submit_numbers' %}">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Submit</button>
+</form>
+<p><a href="{% url 'view_entries' %}">View saved entries</a></p>
+</body></html>

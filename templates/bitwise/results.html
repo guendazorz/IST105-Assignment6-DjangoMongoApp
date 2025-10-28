@@ -1,0 +1,16 @@
+<!doctype html><html><body>
+<h1>Results</h1>
+<p><b>{{ mongo_status }}</b></p>
+<p><b>Original:</b> {{ result.original_values }}</p>
+<p><b>>10 sorted:</b> {{ result.gt10_sorted }}</p>
+<p><b>Average:</b> {{ result.average }}
+{% if result.avg_over_50 %}(>50){% else %}(&le;50){% endif %}</p>
+<p><b>Positives:</b> {{ result.positives_count }}</p>
+<p><b>Negatives:</b> {{ result.negatives_found }}</p>
+<ul>
+{% for item in result.even_odd %}
+  <li>{{ item.value }} → int {{ item.as_int }} is {{ item.parity }}</li>
+{% endfor %}
+</ul>
+<p><a href="{% url 'home' %}">Back</a> | <a href="{% url 'view_entries' %}">Entries</a></p>
+</body></html>
